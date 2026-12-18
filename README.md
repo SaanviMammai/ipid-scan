@@ -6,6 +6,8 @@ CSE 4402 Network Security, Fall 2026, DoS/Scanning project #2.
 
 ## Start here
 
+Project report | [docs/IPID_Scan_Report_Saanvi_Mammai.pdf](docs/IPID_Scan_Report_Saanvi_Mammai.pdf) 
+
 | If you want to… | Do this |
 |---|---|
 | Read the results | `results/full/summary.md` (scan and lifetime tables, charts in the same folder) and `results/rq3/summary.md` (RQ3 lab test) |
