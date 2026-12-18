@@ -1,0 +1,11 @@
+{
+  "scan": [
+    "data/raw/20261210-203503",
+    "data/raw/20261210-211627"
+  ],
+  "lifetime": [
+    "data/raw/20261210-213052-lifetime"
+  ],
+  "T": 1000,
+  "min_per_src": 3
+}

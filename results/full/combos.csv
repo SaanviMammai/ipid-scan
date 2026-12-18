@@ -1,0 +1,23 @@
+group,combo,hosts,pct,mixed,of_hosts
+random,"icmp=per_dest, syn=constant",888,42.07,True,2111
+random,"icmp=random, syn=constant",648,30.70,True,2111
+random,"icmp=constant, syn=constant",103,4.88,False,2111
+random,"icmp=constant, syn=global",101,4.78,True,2111
+random,"icmp=per_dest, syn=per_dest",95,4.50,False,2111
+random,"icmp=constant, syn=random",91,4.31,True,2111
+random,"icmp=random, syn=random",89,4.22,False,2111
+random,"icmp=global, syn=global",62,2.94,False,2111
+random,"icmp=constant, syn=per_dest",9,0.43,True,2111
+random,"icmp=global, syn=random",8,0.38,True,2111
+random,(any mixed combination),1762,83.47,True,2111
+tranco,"icmp=random, syn=constant",2691,58.63,True,4590
+tranco,"icmp=per_dest, syn=constant",884,19.26,True,4590
+tranco,"icmp=constant, syn=constant",713,15.53,False,4590
+tranco,"icmp=random, syn=random",161,3.51,False,4590
+tranco,"icmp=constant, syn=random",54,1.18,True,4590
+tranco,"icmp=global, syn=constant",25,0.54,True,4590
+tranco,"icmp=per_dest, syn=per_dest",24,0.52,False,4590
+tranco,"icmp=global, syn=random",14,0.31,True,4590
+tranco,"icmp=per_dest, syn=random",10,0.22,True,4590
+tranco,"icmp=global, syn=global",7,0.15,False,4590
+tranco,(any mixed combination),3685,80.28,True,4590

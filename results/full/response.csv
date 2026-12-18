@@ -1,0 +1,3 @@
+group,probed,responded,responded_icmp,responded_syn,responded_synack,responded_pct,responded_icmp_pct,responded_syn_pct,responded_synack_pct,full_set_replied
+random,100000,11061,10150,3038,0,11.06,10.15,3.04,0.00,11057
+tranco,6371,6035,4750,5880,0,94.73,74.56,92.29,0.00,6035
