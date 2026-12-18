@@ -4,6 +4,21 @@ Measures how Internet hosts set the IPv4 IP-ID field (zero/constant, global,
 per-destination or random) by probing each host from two source IPs.
 CSE 4402 Network Security, Fall 2026, DoS/Scanning project #2.
 
+## Start here
+
+| If you want to… | Do this |
+|---|---|
+| Read the results | `results/full/summary.md` (scan and lifetime tables, charts in the same folder) and `results/rq3/summary.md` (RQ3 lab test) |
+| Check the code without any network traffic | The unit tests and the local testbed in *Quick start* below |
+| Preview the analysis on made-up data | `python3 scripts/lab/fake_runs.py`, then the command in *Analysis* |
+| Repeat the scan | [docs/SETUP.md](docs/SETUP.md): Azure VM with two public IPs, then the run order |
+
+Requirements: Linux (Ubuntu 24.04 was used) with root access for anything that sends
+packets; the analysis needs no root. Raw scan data is not in the repository because it
+holds real IP addresses, so the real-data analysis can only be re-run after a new scan.
+`config.toml` holds the settings used for the scan in the report (Azure private source
+addresses 172.16.0.4/5): change `sources.A`, `sources.B` and `iface` for your machine.
+
 ## Layout
 
 | Path | What it does |
@@ -17,9 +32,11 @@ CSE 4402 Network Security, Fall 2026, DoS/Scanning project #2.
 | `scripts/lifetime.py` | Re-probes per-destination hosts from source A after 1, 2, 4 … 64 (then 128, 256) minutes idle |
 | `ipid/analysis.py`, `ipid/charts.py` | Result tables (response rates, categories, combinations, lifetime, jumps) and PNG charts |
 | `scripts/analyze.py` | Builds `results/<name>/`: `summary.md`, CSV tables and charts from scan and lifetime runs |
+| `scripts/lab/rq3_testbed.sh`, `scripts/lab/rq3_fallback.py` | RQ3 lab test: does Linux fall back to a global counter under many destinations? |
+| `results/full/`, `results/rq3/` | Aggregate results used in the report (no IP addresses) |
 | `scripts/lab/fake_runs.py` | Simulated runs (made-up mix, reserved 198.18.0.0/15 addresses) to preview the analysis |
 | `tests/` | Unit tests for probe encoding and reply matching, classifier, scheduler, targets, lifetime |
-| `docs/SETUP.md` | Setting up the scanner machine and a test target |
+| `docs/SETUP.md` | Setting up the Azure scanner, a test target, and running the study |
 
 
 ## How replies are matched
@@ -35,17 +52,19 @@ Each run picks a random 16-bit run tag. Each probe carries the tag and a probe n
 ## Quick start
 
 ```bash
-sudo apt install python3-pip libpcap0.8 iproute2
+sudo apt install -y python3-pip python3-venv libpcap0.8 iproute2 tcpdump
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python3 -m pytest -q tests
 
-# local test, nothing leaves the machine
+# local test, nothing leaves the machine (the testbed has its own source addresses)
 sudo scripts/lab/netns_testbed.sh up
-sudo ip netns exec ipid-scanner python3 scripts/probe_one.py 10.99.0.10 --iface s0
+sudo ip netns exec ipid-scanner .venv/bin/python3 scripts/probe_one.py 10.99.0.10 \
+     --iface s0 --src-a 10.99.0.2 --src-b 10.99.0.3
 sudo scripts/lab/netns_testbed.sh down
 
-# a real target you own (set sources.A and sources.B in config.toml first)
-sudo python3 scripts/probe_one.py <your-test-vm-ip>
+# a real target you own (set sources.A, sources.B and iface in config.toml first)
+sudo .venv/bin/python3 scripts/probe_one.py <your-test-vm-ip>
 ```
 
 ## Output
