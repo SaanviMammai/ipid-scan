@@ -74,6 +74,26 @@ outcome) and `lifetime_summary.csv` (lifetime range per host and probe type, e.g
 Defaults can be changed in an optional `[lifetime]` section of `config.toml`:
 `per_group`, `gaps_min`, `extend_min`, `T`, `retries`, `retry_s`, `max_misses`.
 
+## RQ3 lab test: fallback to a global counter
+
+Optional test from the design doc, run only in a lab (two network namespaces on one
+machine; nothing leaves it). It checks whether a Linux host falls back to a global
+IP-ID counter when it has to keep per-destination counters for many destinations:
+
+```bash
+sudo scripts/lab/rq3_testbed.sh up
+sudo ip netns exec rq3-scan .venv/bin/python3 scripts/lab/rq3_fallback.py
+sudo scripts/lab/rq3_testbed.sh down
+```
+
+For N = 10, 100, 1,000, 10,000 and 100,000 touched source addresses, it classifies two
+observers (A/B, as in the main scan) and sends A, s, A for 5,000 sample sources s: a
+shared or global counter makes A step by 2. Interleaved control triples (middle packet
+ignored by the target) measure timing noise, and a positive control (middle packet
+from A itself) checks that sharing is detected. Needs tcpdump. Output in
+`results/rq3/`: `summary.md`, `rq3_results.csv`, `rq3_meta.json` (kernel version and
+the kernel's IP-ID hash table size from the boot log).
+
 ## Analysis
 
 No root needed; run it on the scanner or copy `data/raw/` runs to your laptop:

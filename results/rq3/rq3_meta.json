@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-18T18:28:07+00:00",
+  "kernel": "7.0.0-1020-azure",
+  "dmesg_ip_idents": "IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)",
+  "steps": [
+    10,
+    100,
+    1000,
+    10000,
+    100000
+  ],
+  "samples": 5000,
+  "pps": 2000,
+  "T": 1000,
+  "target": "10.98.0.2",
+  "observers": {
+    "A": "10.204.0.1",
+    "B": "10.204.0.2"
+  }
+}
